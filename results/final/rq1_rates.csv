@@ -1,0 +1,80 @@
+rate,description,group_by,group,events,pairs,sites,value,ci_low,ci_high
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),all,all,33745,684392,1602,0.04930653777367357,0.04301671765840551,0.05620795105386234
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),type,article,6112,49585,300,0.12326308359382877,0.08937794663940256,0.16030158375609982
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),type,feed,1049,12110,129,0.08662262592898431,0.056746215566890315,0.12285794623044217
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),type,homepage,3277,39500,404,0.08296202531645569,0.06007607606164875,0.1102928735372196
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),type,image,5170,145247,1152,0.035594538957775375,0.028903526154272843,0.042859397183466756
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),type,script,11651,286701,1334,0.0406381561278126,0.0344019619540454,0.046954179014974465
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),type,stylesheet,6486,151249,1247,0.04288292815159109,0.035233676491974036,0.050141973537624195
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),fingerprinted,fingerprinted,9565,208581,824,0.04585748462228103,0.03679016846623075,0.056353099353185505
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),fingerprinted,not fingerprinted,24180,475811,1505,0.05081849726046687,0.04310315155205273,0.05862545369903012
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),etag_strength,strong,19913,337697,1153,0.058967062188885304,0.049073648057254185,0.06992652564199858
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),etag_strength,weak,13832,346695,1066,0.03989673920881467,0.033464085556922166,0.04700317696447893
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),rank_group,10k-100k,16763,339568,802,0.04936566460915045,0.040364146926271736,0.05985297604685538
+etag_false_change,ETag changed but bytes did not (share of unchanged pairs),rank_group,top10k,16982,344824,800,0.0492483121824467,0.040366759204107025,0.057843621973828814
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),all,all,4242,50904,439,0.08333333333333333,0.05349009506866704,0.11687659620407662
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),type,article,2223,27608,208,0.0805201390901188,0.042495815636854686,0.11793931242567698
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),type,feed,350,2489,60,0.14061872237846526,0.026777322032996247,0.2943445563114276
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),type,homepage,1465,18322,260,0.07995851981224757,0.04046495818827503,0.11984367244405256
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),type,image,202,494,28,0.4089068825910931,0.18837401474701246,0.6829464615668884
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),type,script,2,1728,95,0.0011574074074074073,0.0,0.004389036822838903
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),type,stylesheet,0,263,58,0.0,0.0,0.0
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),fingerprinted,fingerprinted,106,859,57,0.12339930151338765,0.008563902572523265,0.31368522430719514
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),fingerprinted,not fingerprinted,4136,50045,404,0.08264561894295135,0.053019819303254265,0.11712898788109324
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),etag_strength,strong,4242,50904,439,0.08333333333333333,0.05349009506866704,0.11687659620407662
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),rank_group,10k-100k,1694,26338,219,0.06431771584782443,0.0323475811732593,0.10751428075983105
+strong_etag_missed_change,Strong ETag unchanged but bytes changed (share of changed pairs),rank_group,top10k,2548,24566,220,0.10372058943254905,0.05694876293627106,0.1573881630824002
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,all,all,1034,11609,300,0.08906882591093117,0.0443464729627879,0.14245374528387644
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,type,article,248,1927,67,0.12869745718733783,0.0,0.3201075857103021
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,type,feed,733,4814,84,0.15226422933111758,0.07597332406166038,0.23479191264350488
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,type,homepage,17,3439,109,0.004943297470194824,0.0,0.017627593560884294
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,type,image,0,23,3,0.0,0.0,0.0
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,type,script,36,1243,86,0.028962188254223652,0.0,0.08393957250763377
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,type,stylesheet,0,163,53,0.0,0.0,0.0
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,fingerprinted,fingerprinted,0,612,58,0.0,0.0,0.0
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,fingerprinted,not fingerprinted,1034,10997,260,0.09402564335727925,0.04532689384924438,0.14915131191555647
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,etag_strength,weak,1034,11609,300,0.08906882591093117,0.0443464729627879,0.14245374528387644
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,rank_group,10k-100k,475,4631,131,0.10256963938674152,0.033307483757168264,0.1848466707295469
+weak_etag_missed_meaningful,Weak ETag unchanged but a meaningful change happened,rank_group,top10k,559,6978,169,0.08010891372886214,0.022400703524250713,0.16031609091706078
+lm_false_change,Last-Modified changed without a meaningful change,all,all,120333,873537,1770,0.1377537528461874,0.12748006658657093,0.1474378352624057
+lm_false_change,Last-Modified changed without a meaningful change,type,article,54277,117756,536,0.46092768096742415,0.423515049977963,0.5008353329188182
+lm_false_change,Last-Modified changed without a meaningful change,type,feed,1686,13147,143,0.12824218452878983,0.08565919217591327,0.17446336061445608
+lm_false_change,Last-Modified changed without a meaningful change,type,homepage,30813,78937,684,0.390349265870251,0.35811474877983007,0.420823289811001
+lm_false_change,Last-Modified changed without a meaningful change,type,image,7219,166128,1315,0.04345444476548204,0.03635789600808412,0.051532444809951505
+lm_false_change,Last-Modified changed without a meaningful change,type,script,17173,325862,1499,0.052700222793697946,0.045498477780919463,0.06034053869044368
+lm_false_change,Last-Modified changed without a meaningful change,type,stylesheet,9165,171707,1415,0.053375808790556006,0.045547331182538,0.06270632366232867
+lm_false_change,Last-Modified changed without a meaningful change,fingerprinted,fingerprinted,16301,250060,953,0.06518835479484923,0.05452010588809811,0.07662388675753617
+lm_false_change,Last-Modified changed without a meaningful change,fingerprinted,not fingerprinted,104032,623477,1664,0.16685779908480985,0.1536052106105639,0.18053846441663682
+lm_false_change,Last-Modified changed without a meaningful change,etag_strength,none,64501,227294,685,0.2837778383943263,0.25644680581504525,0.3114213960878493
+lm_false_change,Last-Modified changed without a meaningful change,etag_strength,strong,29551,326589,1060,0.09048375787304533,0.07668635344280939,0.10474270211188966
+lm_false_change,Last-Modified changed without a meaningful change,etag_strength,weak,26281,319654,970,0.08221702215520532,0.07015035825295926,0.09469131868268224
+lm_false_change,Last-Modified changed without a meaningful change,rank_group,10k-100k,57619,442426,901,0.13023420865862315,0.11735356210296505,0.14491587321867422
+lm_false_change,Last-Modified changed without a meaningful change,rank_group,top10k,62714,431111,869,0.14547065604913817,0.13119176003111196,0.15960775969860516
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,all,all,1517,21644,564,0.07008870818702642,0.04584534618412235,0.10035641667206041
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,type,article,46,2709,107,0.01698043558508675,0.0,0.05728723194073083
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,type,feed,978,8497,152,0.11509944686359892,0.06371794294666738,0.1750082404427343
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,type,homepage,9,6721,213,0.0013390864454694241,0.0,0.004227551018116335
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,type,image,257,495,37,0.5191919191919192,0.3229555136531881,0.7126335697013267
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,type,script,160,2750,183,0.05818181818181818,0.00507528899884827,0.15168056276140754
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,type,stylesheet,67,472,111,0.1419491525423729,0.002480629348513599,0.34001293103448277
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,fingerprinted,fingerprinted,124,1476,115,0.08401084010840108,0.015492804161448801,0.18656336712927776
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,fingerprinted,not fingerprinted,1393,20168,494,0.06906981356604522,0.043435430546933135,0.10344134910854672
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,etag_strength,none,184,9208,217,0.01998262380538662,0.0073044007393517655,0.03963284341760957
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,etag_strength,strong,560,5506,231,0.10170722847802398,0.0437920884371327,0.1831841623375479
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,etag_strength,weak,773,6930,199,0.11154401154401154,0.05502417413797544,0.17959486313314796
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,rank_group,10k-100k,784,10104,276,0.07759303246239113,0.03865344735607742,0.1250104219302678
+lm_missed_change,Last-Modified unchanged but a meaningful change happened,rank_group,top10k,733,11540,288,0.06351819757365684,0.030653616421810716,0.1036082480327814
+cc_early_change,Changed while Cache-Control said it was still fresh,all,all,24629,535423,1362,0.04599914460155802,0.038193454586524636,0.053781727977689174
+cc_early_change,Changed while Cache-Control said it was still fresh,type,article,13373,30704,150,0.43554585721730066,0.3709503041419713,0.5026185809426539
+cc_early_change,Changed while Cache-Control said it was still fresh,type,feed,809,3241,30,0.2496143165689602,0.14523090346923534,0.3852684091935983
+cc_early_change,Changed while Cache-Control said it was still fresh,type,homepage,7608,17838,155,0.42650521358896737,0.3649470833029335,0.4945933743396733
+cc_early_change,Changed while Cache-Control said it was still fresh,type,image,430,119661,986,0.0035934849282556556,0.0018851555370290876,0.005705688506329014
+cc_early_change,Changed while Cache-Control said it was still fresh,type,script,1975,237831,1172,0.008304216018937818,0.004825838244645465,0.012410467291919908
+cc_early_change,Changed while Cache-Control said it was still fresh,type,stylesheet,434,126148,1092,0.0034404033357643402,0.0020428696250499472,0.0050828862092640766
+cc_early_change,Changed while Cache-Control said it was still fresh,fingerprinted,fingerprinted,1426,208457,825,0.00684073933712948,0.0035193899110585536,0.010722499302266887
+cc_early_change,Changed while Cache-Control said it was still fresh,fingerprinted,not fingerprinted,23203,326966,1173,0.07096456512297915,0.0583201563219158,0.08426702795300697
+cc_early_change,Changed while Cache-Control said it was still fresh,etag_strength,none,16726,133967,477,0.12485164256869229,0.10112767969074006,0.14977289364986568
+cc_early_change,Changed while Cache-Control said it was still fresh,etag_strength,strong,4188,168611,705,0.024838237125691682,0.01557938435483593,0.03376996450444484
+cc_early_change,Changed while Cache-Control said it was still fresh,etag_strength,weak,3715,232845,788,0.015954819729863214,0.009640547218416923,0.02319898182794975
+cc_early_change,Changed while Cache-Control said it was still fresh,rank_group,10k-100k,11836,272241,688,0.043476184703993885,0.03184297852976446,0.05579962690570697
+cc_early_change,Changed while Cache-Control said it was still fresh,rank_group,top10k,12793,263182,674,0.04860894742041629,0.037636520846175095,0.06018957324801861

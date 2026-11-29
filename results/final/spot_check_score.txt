@@ -1,0 +1,2 @@
+Detector agrees with you on 36/50 pairs (72%).
+You marked 32 as real changes, the detector marked 46; both agreed on 32.

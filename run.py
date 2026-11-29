@@ -88,12 +88,13 @@ def main(argv=None):
         simulate(cfg, con, args.out)
     elif cmd == "spotcheck":
         from freshness.tools import spotcheck_export
-        path = args.extra or os.path.join(cfg.results_dir, "spot_check.csv")
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        path = args.extra or os.path.join(cfg.results_dir, "spot_check.html")
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         spotcheck_export(cfg, con, path)
     elif cmd == "spotcheck-score":
         from freshness.tools import spotcheck_score
-        spotcheck_score(args.extra or os.path.join(cfg.results_dir, "spot_check.csv"))
+        default = os.path.join(os.path.expanduser("~"), "Downloads", "spot_check_labels.csv")
+        spotcheck_score(con, args.extra or default)
     elif cmd == "export":
         from freshness.tools import export
         export(cfg, con, args.out or os.path.join(ROOT, "export"))

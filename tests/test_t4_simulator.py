@@ -54,6 +54,7 @@ def test_group_of_handles_missing_content_type():
     assert group_of("homepage", 0, float("nan")) == "html"
     assert group_of("script", 1, "application/javascript") == "fingerprinted"
 
+
 def test_fixed_4h_fetches_every_round_even_with_drift():
     drift = np.array([0, -120, 180, -60, 240, 0])
     t = np.arange(6) * 4 * H + drift

@@ -3,7 +3,7 @@ import logging
 from .detector import similarity_from_bytes
 
 log = logging.getLogger("freshness")
-
+MINHASH_CACHE_MAX = 50000 
 CATEGORIES = ["strong_etag_inconsistency", "missed_change", "allowed_weak_etag", "unnecessary_redownload", "noisy_last_modified", "consistent"]
 
 
@@ -54,12 +54,14 @@ def build_pairs(cfg, con, rebuild: bool = False) -> int:
     minhash_cache: dict[str, bytes] = {}
 
     def mh(text_sha):
-        if text_sha not in minhash_cache:
-            row = con.execute("SELECT minhash FROM page_text WHERE text_sha256=?", (text_sha,)).fetchone()
-            minhash_cache[text_sha] = row[0] if row else None
-            if len(minhash_cache) > 50000:
-                minhash_cache.clear()
-        return minhash_cache[text_sha]
+        if text_sha in minhash_cache:
+            return minhash_cache[text_sha]
+        row = con.execute("SELECT minhash FROM page_text WHERE text_sha256=?", (text_sha,)).fetchone()
+        value = row[0] if row else None
+        if len(minhash_cache) >= MINHASH_CACHE_MAX:   
+            minhash_cache.clear()
+        minhash_cache[text_sha] = value
+        return value
 
     sql = """SELECT fetch_id, resource_id, kind, fetched_at, body_sha256, text_sha256, etag, etag_weak,
                     last_modified, lifetime_s, content_type

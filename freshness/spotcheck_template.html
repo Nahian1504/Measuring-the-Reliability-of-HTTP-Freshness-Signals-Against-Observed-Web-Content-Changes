@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot check</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2330;--muted:#5d6676;--line:#dde1e8;--add:#e6f6ec;--addink:#14532d;
+--del:#fdecec;--delink:#7f1d1d;--accent:#2563eb}
+@media (prefers-color-scheme:dark){:root{--bg:#111318;--panel:#1a1d24;--ink:#e6e9ef;--muted:#9aa3b2;--line:#2c313b;
+--add:#12301e;--addink:#a7f3c0;--del:#3a1717;--delink:#fecaca;--accent:#60a5fa}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:20px;margin:0 0 6px}.muted{color:var(--muted)}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;gap:12px;align-items:center;
+border-bottom:1px solid var(--line);z-index:2;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.url{font-size:13px;color:var(--muted);word-break:break-all}
+pre{white-space:pre-wrap;word-break:break-word;font:13px/1.45 Consolas,monospace;margin:8px 0;max-height:320px;overflow:auto}
+.a{background:var(--add);color:var(--addink);padding:0 4px;border-radius:3px}.d{background:var(--del);color:var(--delink);padding:0 4px;border-radius:3px}
+pre .a,pre .d{display:block;padding:0;border-radius:0}
+button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.on1{background:#16a34a;color:#fff;border-color:#16a34a}button.on0{background:#64748b;color:#fff;border-color:#64748b}
+button.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style></head><body><main>
+<h1>Spot check: is this change meaningful?</h1>
+<p class="muted">For each pair, read what changed between two downloads of the same page
+(<span class="d">red = removed</span><span class="a">green = added</span>). Click <b>Real change</b> if a normal
+reader would care (new facts, new paragraph, new story), or <b>Noise</b> if not (dates, counters, menus, ads).
+Your answers are kept in this browser. When done, click <b>Download my labels</b>.</p>
+<div class="bar"><b id="prog"></b><button class="main" id="dl">Download my labels</button>
+<span class="muted" id="note"></span></div>
+<div id="list"></div></main>
+<script>
+const ITEMS = /*__ITEMS__*/[];
+const KEY = 'spotcheck-' + ITEMS.map(i => i.id).join('-').slice(0, 200);
+let labels = {}; try { labels = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch (e) {} prog(); }
+function prog() { const n = Object.keys(labels).length;
+  document.getElementById('prog').textContent = n + ' / ' + ITEMS.length + ' labeled'; }
+const list = document.getElementById('list');
+ITEMS.forEach((it, k) => {
+  const c = document.createElement('div'); c.className = 'card';
+  const h = document.createElement('div'); h.innerHTML = '<b>Pair ' + (k + 1) + '</b>';
+  const u = document.createElement('div'); u.className = 'url'; u.textContent = it.url;
+  const pre = document.createElement('pre');
+  it.diff.forEach(l => { const s = document.createElement('span'); s.className = l[0] === '+' ? 'a' : 'd';
+    s.textContent = l; pre.appendChild(s); });
+  const b1 = document.createElement('button'), b0 = document.createElement('button');
+  b1.textContent = 'Real change'; b0.textContent = 'Noise';
+  const paint = () => { b1.className = labels[it.id] === 1 ? 'on1' : ''; b0.className = labels[it.id] === 0 ? 'on0' : ''; };
+  b1.onclick = () => { labels[it.id] = 1; paint(); save(); };
+  b0.onclick = () => { labels[it.id] = 0; paint(); save(); };
+  paint(); const row = document.createElement('div'); row.style.display = 'flex'; row.style.gap = '8px';
+  row.append(b1, b0); c.append(h, u, pre, row); list.appendChild(c);
+});
+document.getElementById('dl').onclick = () => {
+  const n = Object.keys(labels).length;
+  if (n < ITEMS.length && !confirm(n + ' of ' + ITEMS.length + ' labeled. Download anyway?')) return;
+  const csv = 'pair_id,my_label\n' + ITEMS.filter(i => i.id in labels).map(i => i.id + ',' + labels[i.id]).join('\n') + '\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'spot_check_labels.csv'; a.click();
+  document.getElementById('note').textContent = 'Saved as spot_check_labels.csv in your Downloads folder.';
+};
+prog();
+</script></body></html>

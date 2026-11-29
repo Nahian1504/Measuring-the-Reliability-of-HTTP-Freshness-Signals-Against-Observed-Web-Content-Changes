@@ -1,0 +1,32 @@
+Sites: 2000   Resources: 11441   Fetches: 1609256
+Main rounds: 131 over 21.7 days
+
+RQ1 - error rates (all resources, 95% site-level bootstrap interval):
+  etag_false_change                4.93%  [4.30%, 5.62%]  (33745/684392 pairs) - ETag changed but bytes did not (share of unchanged pairs)
+  strong_etag_missed_change        8.33%  [5.35%, 11.69%]  (4242/50904 pairs) - Strong ETag unchanged but bytes changed (share of changed pairs)
+  weak_etag_missed_meaningful      8.91%  [4.43%, 14.25%]  (1034/11609 pairs) - Weak ETag unchanged but a meaningful change happened
+  lm_false_change                 13.78%  [12.75%, 14.74%]  (120333/873537 pairs) - Last-Modified changed without a meaningful change
+  lm_missed_change                 7.01%  [4.58%, 10.04%]  (1517/21644 pairs) - Last-Modified unchanged but a meaningful change happened
+  cc_early_change                  4.60%  [3.82%, 5.38%]  (24629/535423 pairs) - Changed while Cache-Control said it was still fresh
+
+RQ1 - signal presence (all fetches):
+  has_etag                        55.45%  [54.08%, 56.75%]
+  has_weak_etag                   50.07%  [47.84%, 52.08%]
+  has_last_modified               63.42%  [62.17%, 64.58%]
+  lm_uninformative                 5.86%  [5.13%, 6.62%]
+  has_cache_control               78.27%  [76.84%, 79.73%]
+  has_lifetime                    77.41%  [75.91%, 78.87%]
+  no_store_or_no_cache            15.55%  [14.44%, 16.52%]
+
+RQ2 - share of HTML byte changes that are meaningful:
+  theta=0.90:  10.64%  [9.54%, 11.70%]  (43550/409197)
+  theta=0.95:  11.73%  [10.55%, 12.84%]  (48018/409197)
+  theta=0.98:  12.57%  [11.35%, 13.75%]  (51450/409197)
+
+Pair categories (main rounds):
+  consistent                   1278853
+  noisy_last_modified          93310
+  unnecessary_redownload       33745
+  strong_etag_inconsistency    4242
+  allowed_weak_etag            2466
+  missed_change                1218

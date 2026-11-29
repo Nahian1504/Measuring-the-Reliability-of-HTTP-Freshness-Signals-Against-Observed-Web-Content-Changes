@@ -22,3 +22,5 @@ results/pilot/
 .idea/
 Thumbs.db
 .DS_Store
+
+results/*/spot_check.html

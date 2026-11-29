@@ -1,0 +1,7 @@
+rtype,allowed_weak_etag,consistent,missed_change,noisy_last_modified,strong_etag_inconsistency,unnecessary_redownload
+article,1541,323485,251,49433,2223,6112
+feed,0,37899,795,760,350,1049
+homepage,925,221145,18,28292,1465,3277
+image,0,176793,63,2740,202,5170
+script,0,344072,38,8103,2,11651
+stylesheet,0,175459,53,3982,0,6486

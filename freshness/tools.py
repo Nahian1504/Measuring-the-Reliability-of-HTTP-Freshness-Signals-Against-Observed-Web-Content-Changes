@@ -1,10 +1,12 @@
 from __future__ import annotations
 import csv
+import json
 import difflib
 import gzip
 import logging
 import os
 import random
+import re
 import time
 import zlib
 from datetime import datetime
@@ -84,42 +86,82 @@ def status(cfg, con):
 
 
 # Spot check
+ADULT_RE = re.compile(r"porn|xxx|hentai|nsfw|xvideo|xnxx|xhamster|camgirl|milf|nude|onlyfans|escort|fetish|"
+                      r"erotic|redtube|youporn|brazzers|\bsex|sex\b|\.adult|adult", re.I)
+
+
+def _looks_adult(url: str, text: str) -> bool:
+    if ADULT_RE.search(url):
+        return True
+    return len(ADULT_RE.findall(text[:5000])) >= 3
+
+
 def spotcheck_export(cfg, con, path: str, n: int = 50, seed: int = 42):
-    rows = con.execute("""SELECT p.pair_id, p.similarity, p.M, r.url, a.text_sha256 ta, b.text_sha256 tb
+    if path.lower().endswith(".csv"):
+        path = path[:-4] + ".html"
+    rows = con.execute("""SELECT p.pair_id, r.url, a.text_sha256 ta, b.text_sha256 tb
                           FROM fetch_pair p JOIN fetch a ON a.fetch_id=p.prev_fetch
                           JOIN fetch b ON b.fetch_id=p.next_fetch JOIN resource r ON r.resource_id=p.resource_id
-                          WHERE a.text_sha256 IS NOT NULL AND b.text_sha256 IS NOT NULL AND a.text_sha256 != b.text_sha256""").fetchall()
-    rng = random.Random(seed)
-    pick = rng.sample(list(rows), min(n, len(rows)))
+                          WHERE a.text_sha256 IS NOT NULL AND b.text_sha256 IS NOT NULL
+                            AND a.text_sha256 != b.text_sha256 ORDER BY p.pair_id""").fetchall()
+    rows = list(rows)
+    random.Random(seed).shuffle(rows)
 
     def text(h):
         row = con.execute("SELECT main_text FROM page_text WHERE text_sha256=?", (h,)).fetchone()
         return zlib.decompress(row[0]).decode("utf-8", "replace") if row and row[0] else ""
 
-    with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
-        w.writerow(["pair_id", "url", "similarity", "detector_says_meaningful", "what_changed", "my_label (1 = real change, 0 = noise)"])
-        for p in pick:
-            a, b = text(p["ta"]).splitlines(), text(p["tb"]).splitlines()
-            diff = [l for l in difflib.unified_diff(a, b, lineterm="", n=0) if l[:1] in "+-" and l[:3] not in ("+++", "---")]
-            w.writerow([p["pair_id"], p["url"], round(p["similarity"] or 0, 3), p["M"], "\n".join(diff)[:1500], ""])
-    print(f"Wrote {len(pick)} pairs to {path}. Open it in Excel, fill the last column, save as CSV.")
+    items, skipped = [], 0
+    for p in rows:
+        if len(items) >= n:
+            break
+        ta, tb = text(p["ta"]), text(p["tb"])
+        if _looks_adult(p["url"], ta + " " + tb):
+            skipped += 1
+            continue
+        diff = [l for l in difflib.unified_diff(ta.splitlines(), tb.splitlines(), lineterm="", n=0)
+                if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+        if not diff:
+            continue
+        items.append({"id": p["pair_id"], "url": p["url"], "diff": diff[:60]})
+
+    data = json.dumps(items).replace("</", "<\\/")
+    template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spotcheck_template.html")
+    with open(template, encoding="utf-8") as f:
+        page = f.read().replace("/*__ITEMS__*/[]", data)
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"Wrote {len(items)} pairs to {path} (skipped {skipped} adult-content pages).")
+    print("Open it in your browser, click 'Real change' or 'Noise' for every pair, then click "
+          "'Download my labels'. Then run: python run.py spotcheck-score")
 
 
-def spotcheck_score(path: str):
+def spotcheck_score(con, path: str):
+    if not os.path.exists(path):
+        print(f"Labels file not found: {path}. Click 'Download my labels' on the spot-check page first.")
+        return
     agree = total = 0
+    both_real = me_real = det_real = 0
     with open(path, newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
-            label = (row.get("my_label (1 = real change, 0 = noise)") or "").strip()
+            label = (row.get("my_label") or "").strip()
             if label not in ("0", "1"):
                 continue
+            r = con.execute("SELECT M FROM fetch_pair WHERE pair_id=?", (int(row["pair_id"]),)).fetchone()
+            if r is None:
+                continue
+            det = int(r[0])
             total += 1
-            agree += int(label == str(row["detector_says_meaningful"]).strip())
+            agree += int(int(label) == det)
+            me_real += int(label == "1")
+            det_real += det
+            both_real += int(label == "1" and det == 1)
     if total == 0:
-        print("No labels found. Fill the last column with 1 or 0 first.")
+        print("No labels found in the file.")
         return
     print(f"Detector agrees with you on {agree}/{total} pairs ({agree / total:.0%}).")
-
+    print(f"You marked {me_real} as real changes, the detector marked {det_real}; both agreed on {both_real}.")
 
 def export(cfg, con, out_dir: str):
     os.makedirs(out_dir, exist_ok=True)
