@@ -24,3 +24,6 @@ Thumbs.db
 .DS_Store
 
 results/*/spot_check.html
+data/public/
+results/check/
+*.zip
