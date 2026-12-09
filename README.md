@@ -10,8 +10,9 @@ and crawlers.
 * **Live dashboard:** [Open the dashboard](https://nahian1504.github.io/Measuring-the-Reliability-of-HTTP-Freshness-Signals-Against-Observed-Web-Content-Changes/results/final/dashboard.html)
 
 ## Poster
-
-[![Click to open the poster PDF](poster/poster.png)](poster/Tasnim_Nahian_poster.pdf)
+<p>
+<img src="poster/Tasnim_Nahian_poster.png" width="49%" alt="Poster">
+</p>
 
 Download: [PDF](poster/Tasnim_Nahian_poster.pdf) · [PowerPoint](poster/Tasnim_Nahian_poster.pptx)
 
