@@ -8,7 +8,8 @@ changed, measured how often the signals were wrong, and simulated what wrong sig
 and crawlers.
 
 * **Live dashboard:** [Open the dashboard](https://nahian1504.github.io/Measuring-the-Reliability-of-HTTP-Freshness-Signals-Against-Observed-Web-Content-Changes/results/final/dashboard.html)
-
+* **Commit to grade:** the commit with the tag `final` (on GitHub: Code → Tags → final)
+  
 ## Poster
 
 Download: [PDF](poster/Tasnim_Nahian_poster.pdf) · [PowerPoint](poster/Tasnim_Nahian_poster.pptx)
@@ -96,37 +97,30 @@ You need Python 3.12, Git, and about 5 GB of free disk space.
    ```bat
    python run.py test
    ```
+   **Expected:** `108 passed`, no failures. The tests use a local test server that serves known
+   changes and faults (bad headers, 503, timeouts, 429, robots.txt).
 5. Download `freshness.zip` from the [v1.0 release](https://github.com/Nahian1504/Measuring-the-Reliability-of-HTTP-Freshness-Signals-Against-Observed-Web-Content-Changes/releases/tag/v1.0) and unzip it into the `data/` folder, so the file is `data/freshness.db`.
 6. Compute the results (RQ1, RQ2 and RQ3):
    ```bat
    python run.py all --db data/freshness.db --out results/check
    ```
+   **Expected:** `results/check/summary.txt` shows 2,000 sites, 1,609,256 fetches and 21.7 days.
 7. Build the dashboard:
    ```bat
    python run.py dashboard --db data/freshness.db --out results/check
    ```
-8. Open `results/check/dashboard.html` in a browser.
+8. Open `results/check/dashboard.html` in a browser. **Expected:** the same numbers as the live
+   dashboard and the files in `results/final/`.
 
-## Commands
+Without the database, `python run.py demo --db data/demo.db` runs every step on fake data and
+writes the outputs into `results/demo/`.
 
-| Command | What it does | Module |
-|---|---|---|
-| `python run.py test` | runs all tests | all |
-| `python run.py demo --db data/demo.db` | fake data, to see every output without the real data | – |
-| `python run.py sample` | picks the sites from the Tranco list | M1 |
-| `python run.py collect` | one 4-hour round | M2, M3, M4 |
-| `python run.py collect --hourly` | one hourly round for the 100 hourly resources | M2 |
-| `python run.py status` | is collection healthy? | – |
-| `python run.py pairs` | labels consecutive fetches (Table 1 categories) | M5 |
-| `python run.py analyze` | RQ1 and RQ2 tables and figures | M5 |
-| `python run.py simulate` | RQ3 policies and the T4 check | M6 |
-| `python run.py all` | pairs + analyze + simulate | M5, M6 |
-| `python run.py spotcheck` / `spotcheck-score` | 50-pair manual check of the detector | M4 |
-| `python run.py dashboard` | builds `dashboard.html`, the interactive results dashboard | T5 |
-| `python run.py export` | CSV files to publish (headers, hashes, metrics, no page text) | – |
-| `python run.py testserver` | local test server with known changes and faults | M7 |
+### Main table and figure
 
-All settings (Tranco list ID, seed 42, 4-hour interval, timeouts, θ) are in `config.yaml`.
+* **Inputs:** `data/freshness.db` (step 5) and the settings in `config.yaml` (Tranco list Q2VV4, seed 42, 4-hour interval, θ).
+* **Command:** step 6.
+* **Main table:** `results/check/rq3_equal_cost.csv`. It should match the RQ3 table in Results above.
+* **Main figure:** `results/check/figures/staleness_cost.png` (RQ3 staleness vs. cost for the four policies).
 
 ## Project layout
 
